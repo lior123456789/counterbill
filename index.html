@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterbill — Fight your medical bill. Win.</title>
+<meta name="description" content="Up to 80% of medical bills have errors. Upload yours and our AI finds the overcharges, explains what you really owe, and writes the appeal letter for you in seconds.">
+<style>
+:root{--ink:#0d1424;--mute:#5a6b85;--line:#e7ecf3;--bg:#fff;--soft:#f4f7fb;--brand:#1668ff;--brand2:#0a4fd6;--good:#0fae6e;--warn:#e8853a;--bad:#e0463e;--navy:#0b1530}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.3s}
+nav.s{border-color:var(--line)}
+.navin{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;gap:9px;align-items:center}
+.logo .m{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#4f93ff);display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px}
+.btn{background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:0;display:inline-block;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.b{background:var(--brand)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{text-align:center;padding:64px 0 26px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#eaf1ff;border:1px solid #d4e3ff;color:var(--brand2);font-size:13px;font-weight:700;padding:7px 14px;border-radius:30px;margin-bottom:22px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.03em;font-weight:850}
+h1 .g{background:linear-gradient(110deg,var(--brand),#4f93ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:640px;margin:20px auto 26px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.stat b{display:block;font-size:30px;font-weight:850;color:var(--ink)}
+.stat span{font-size:13px;color:var(--mute);font-weight:600}
+/* tool */
+.tool{background:var(--navy);border-radius:24px;margin:44px 0;padding:30px;color:#eaf1fb;box-shadow:0 30px 80px rgba(13,20,36,.22)}
+.tool h2{font-size:22px;margin-bottom:4px}.tool .ts{color:#9fb3d4;font-size:14px;margin-bottom:18px}
+.drop{border:1.5px dashed #2c3f63;border-radius:14px;padding:22px;text-align:center;color:#9fb3d4;font-size:14px;cursor:pointer;transition:.15s;background:#0f1c38}
+.drop:hover{border-color:var(--brand);color:#cfe0ff}
+.drop b{color:#fff}
+textarea{width:100%;background:#0f1c38;border:1px solid #25375a;color:#eaf1fb;border-radius:12px;padding:13px 14px;font-size:14px;font-family:inherit;margin-top:12px;resize:vertical}
+textarea::placeholder{color:#5e7298}
+.row{display:flex;gap:10px;align-items:center;margin-top:8px;color:#7e93b7;font-size:12.5px}
+.go{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:15px;font-weight:800;font-size:15px;cursor:pointer;width:100%;margin-top:12px}
+.go:disabled{opacity:.55}
+.fileN{font-size:12.5px;color:#7fd8b4;margin-top:8px}
+.out{margin-top:22px;display:none}.out.on{display:block;animation:fade .4s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:#0f1c38;border:1px solid #25375a;border-radius:14px;padding:16px;margin-bottom:12px}
+.card h4{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#86b6ff;margin-bottom:10px}
+.kpi{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+.kpi .b{flex:1;min-width:120px;background:#11244a;border-radius:11px;padding:13px}
+.kpi .b span{font-size:11px;color:#9fb3d4;text-transform:uppercase;letter-spacing:.05em}
+.kpi .b b{display:block;font-size:19px;margin-top:3px}
+.save b{color:#5ff0b0}
+.plain{font-size:14px;color:#d6e3f7;line-height:1.6}
+.flag{border-left:3px solid var(--mute);background:#11244a;border-radius:0 10px 10px 0;padding:11px 13px;margin-bottom:9px}
+.flag.high{border-color:#ff6b61}.flag.medium{border-color:#ffb155}.flag.low{border-color:#7fd8b4}
+.flag .t{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.flag .t .s{font-size:12px;color:#5ff0b0;white-space:nowrap}
+.flag .e{font-size:13px;color:#b9c8e2;margin-top:4px}
+.q{font-size:13.5px;color:#d6e3f7;padding:7px 0;border-bottom:1px solid #1c2c4d}.q:last-child{border:0}
+.q:before{content:"❝ ";color:#86b6ff}
+/* paywall */
+.lock{position:relative;border-radius:14px;overflow:hidden;margin-top:6px}
+.lockcard{background:linear-gradient(135deg,#11244a,#0f1c38);border:1px solid #25375a;border-radius:14px;padding:24px;text-align:center}
+.lockcard .ic{font-size:30px}.lockcard h3{font-size:19px;margin:8px 0 4px}
+.lockcard p{color:#9fb3d4;font-size:14px;max-width:440px;margin:0 auto 8px}
+.lockcard .price{font-size:15px;color:#cfe0ff;margin:10px 0 14px;font-weight:600}
+.lockcard ul{list-style:none;text-align:left;max-width:340px;margin:0 auto 16px}
+.lockcard li{padding:5px 0;font-size:13.5px;color:#d6e3f7;display:flex;gap:9px}.lockcard li:before{content:"🔓";font-size:13px}
+pre.letter{white-space:pre-wrap;font-family:inherit;font-size:13.5px;color:#e3edfb;background:#0c1830;border:1px solid #25375a;border-radius:11px;padding:14px;margin-top:8px}
+.copy{font-size:11px;color:#5ff0b0;cursor:pointer;background:#11244a;border:1px solid #25375a;border-radius:7px;padding:4px 9px;float:right}
+.disc{font-size:11.5px;color:#7e93b7;margin-top:14px;text-align:center}
+/* sections */
+.sec{padding:60px 0}
+.eye{color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;text-align:center;margin-bottom:10px}
+h2.c{text-align:center;font-size:clamp(27px,4vw,40px);letter-spacing:-.02em;font-weight:850}
+.csub{text-align:center;color:var(--mute);margin:12px auto 38px;font-size:17px;max-width:540px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:24px}
+.f .i{font-size:25px;margin-bottom:10px}.f h3{font-size:17px;margin-bottom:6px}.f p{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:13.5px;text-align:center;margin-top:24px}
+footer .d{max-width:680px;margin:10px auto 0;font-size:12px;color:#9aa6ba}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap navin">
+  <div class="logo"><span class="m">C</span>Counterbill</div>
+  <div><a href="#how" class="btn ghost" style="margin-right:8px">How it works</a><a href="#tool" class="btn b">Check my bill free</a></div>
+</div></nav>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">⚕️ Up to 80% of medical bills contain errors</span>
+    <h1>Fight your medical bill.<br><span class="g">Win.</span></h1>
+    <p class="sub">Upload a bill, an EOB, or a denial letter. Our AI finds the overcharges, tells you what you <i>actually</i> owe in plain English, and writes the appeal letter for you — in 30 seconds. Checking is free.</p>
+    <div class="cta"><a href="#tool" class="btn b" style="padding:14px 26px;font-size:15px">Check my bill — free</a></div>
+    <div class="stats">
+      <div class="stat"><b>80%</b><span>of bills have errors</span></div>
+      <div class="stat"><b>82%</b><span>of appeals get overturned</span></div>
+      <div class="stat"><b>11%</b><span>of people ever appeal</span></div>
+    </div>
+  </section>
+
+  <!-- TOOL -->
+  <section class="tool" id="tool">
+    <h2>🧾 Check your bill</h2>
+    <div class="ts">Snap a photo, upload a PDF, or paste the text. We never store your bill after the session.</div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*,application/pdf" hidden>
+      📎 <b>Tap to upload</b> a photo or PDF of your bill / EOB / denial letter
+      <div class="fileN" id="fileN"></div>
+    </label>
+    <textarea id="text" rows="5" placeholder="…or paste the bill text here (line items, totals, denial reason, etc.)"></textarea>
+    <textarea id="note" rows="2" placeholder="Optional: anything we should know? (e.g. 'in-network ER, I have Blue Cross PPO, insurance was never applied')"></textarea>
+    <button class="go" id="go" onclick="analyze()">🔍 Find the errors — free</button>
+    <div class="out" id="out"></div>
+    <div class="disc">Counterbill is an informational self-advocacy tool, not legal, medical, or financial advice. Always verify against your plan documents.</div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec" id="how">
+    <div class="eye">How it works</div>
+    <h2 class="c">Stop overpaying out of fear.</h2>
+    <div class="csub">Most people pay scary bills they don't understand. You don't have to.</div>
+    <div class="grid">
+      <div class="f"><div class="i">📎</div><h3>1. Upload your bill</h3><p>Photo, PDF, or paste. Bill, EOB, or denial letter — all work.</p></div>
+      <div class="f"><div class="i">🚩</div><h3>2. See the red flags</h3><p>Duplicate charges, upcoding, surprise fees, wrongful denials — explained plainly. Free.</p></div>
+      <div class="f"><div class="i">✉️</div><h3>3. Send the appeal</h3><p>Unlock a ready-to-send appeal letter + exactly what to say on the phone. $19.</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap"><footer>
+  <div class="logo" style="justify-content:center;margin-bottom:8px"><span class="m">C</span>Counterbill</div>
+  Fight your medical bill. Win. · © 2026 Counterbill
+  <div class="d">Counterbill provides general information and document-drafting assistance to help you advocate for yourself. It is not a law firm, medical provider, or insurer, and does not provide legal, medical, or financial advice. Outcomes vary. Always review your own insurance plan documents and consult a professional for your specific situation.</div>
+</footer></div>
+
+<script>
+var API = "https://counterbill-api.onrender.com";
+var current = null; // last analysis {id,...}
+var fileData = null; // {kind:'image'|'pdf', data, mediaType, name}
+
+var fileEl=document.getElementById('file'), drop=document.getElementById('drop');
+drop.addEventListener('dragover',function(e){e.preventDefault();drop.style.borderColor='#1668ff'});
+drop.addEventListener('drop',function(e){e.preventDefault();if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0])});
+fileEl.addEventListener('change',function(){if(fileEl.files[0])handleFile(fileEl.files[0])});
+function handleFile(f){
+  if(f.size>20*1024*1024){alert('File too big — keep it under 20MB.');return;}
+  var r=new FileReader();
+  r.onload=function(){
+    var b64=r.result.split(',')[1];
+    if(f.type==='application/pdf'){fileData={kind:'pdf',data:b64,name:f.name};}
+    else{fileData={kind:'image',data:b64,mediaType:f.type||'image/jpeg',name:f.name};}
+    document.getElementById('fileN').textContent='✓ '+f.name+' ready';
+  };
+  r.readAsDataURL(f);
+}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});}
+
+async function analyze(){
+  var go=document.getElementById('go'); var text=document.getElementById('text').value.trim(), note=document.getElementById('note').value.trim();
+  if(!fileData && !text){alert('Upload a bill or paste the text first.');return;}
+  go.disabled=true; go.textContent='🔍 Reading your bill…';
+  var body={note:note};
+  if(fileData){ if(fileData.kind==='pdf')body.pdf=fileData.data; else {body.image=fileData.data;body.mediaType=fileData.mediaType;} }
+  else body.text=text;
+  try{
+    var r=await fetch(API+'/api/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===429){var e=await r.json();showMsg(e.message||'Daily free limit reached.');}
+    else{var d=await r.json(); if(d.error)showMsg('⚠️ '+d.error); else {current=d; renderFree(d);}}
+  }catch(e){ showMsg('The engine is waking up (first request can take ~30s on free hosting). Try again in a moment.'); }
+  go.disabled=false; go.textContent='🔍 Find the errors — free';
+}
+function showMsg(m){var o=document.getElementById('out');o.classList.add('on');o.innerHTML='<div class=lockcard>'+esc(m)+'</div>';o.scrollIntoView({behavior:'smooth'});}
+
+function renderFree(d){
+  var o=document.getElementById('out'); o.classList.add('on');
+  var flags=(d.redFlags||[]).map(function(f){return '<div class="flag '+esc(f.severity||'')+'"><div class=t><span>'+esc(f.issue)+'</span><span class=s>'+esc(f.potentialSavings||'')+'</span></div><div class=e>'+esc(f.explanation)+'</div></div>';}).join('');
+  var qs=(d.questionsToAsk||[]).map(function(q){return '<div class=q>'+esc(q)+'</div>';}).join('');
+  var h='';
+  h+='<div class=card><div class=kpi>'+
+     '<div class=b><span>Document</span><b>'+esc(d.docType||'—')+'</b></div>'+
+     (d.billedTotal?'<div class=b><span>Billed</span><b>'+esc(d.billedTotal)+'</b></div>':'')+
+     '<div class="b save"><span>Potential savings</span><b>'+esc(d.totalPotentialSavings||'—')+'</b></div></div></div>';
+  h+='<div class=card><h4>What this means</h4><div class=plain>'+esc(d.summary||'')+'<br><br>'+esc(d.whatThisMeans||'')+'</div></div>';
+  if(flags)h+='<div class=card><h4>🚩 '+(d.redFlags.length)+' things to challenge</h4>'+flags+'</div>';
+  if(qs)h+='<div class=card><h4>Questions to ask them</h4>'+qs+'</div>';
+  // paywall for the fight pack
+  h+='<div class=lockcard><div class=ic>🔒</div><h3>Get your Fight Pack</h3>'+
+     '<p>You found the problems. Now make them fix it — without the stress of figuring out what to write.</p>'+
+     '<ul><li>A ready-to-send appeal / dispute letter, written for <i>this</i> bill</li><li>Exactly what to say when you call the billing dept (word-for-word)</li><li>A phone script to appeal the insurance denial</li><li>Your ordered next steps</li></ul>'+
+     '<div class=price>One bill · <b>$19</b> · one-time</div>'+
+     '<button class="btn b" style="padding:13px 26px" onclick="goPro()">Unlock my Fight Pack →</button></div>';
+  o.innerHTML=h; o.scrollIntoView({behavior:'smooth'});
+}
+
+function renderPack(d){
+  var o=document.getElementById('out'); o.classList.add('on');
+  var steps=(d.nextSteps||[]).map(function(s,i){return '<div class=q style="--c">'+(i+1)+'. '+esc(s)+'</div>';}).join('');
+  var h='<div class=card style="border-color:#1c7a4e;background:#0e2a1e"><h4 style="color:#5ff0b0">✅ Fight Pack unlocked</h4><div class=plain>Everything below is ready to use. Copy, fill in the brackets, and send.</div></div>';
+  h+='<div class=card><h4>✉️ Appeal / dispute letter <span class=copy onclick="cp(this)">Copy</span></h4><pre class=letter>'+esc(d.appealLetter)+'</pre></div>';
+  h+='<div class=card><h4>☎️ Billing-department negotiation script <span class=copy onclick="cp(this)">Copy</span></h4><pre class=letter>'+esc(d.negotiationScript)+'</pre></div>';
+  if(d.phoneScript)h+='<div class=card><h4>📞 Insurance appeal phone script <span class=copy onclick="cp(this)">Copy</span></h4><pre class=letter>'+esc(d.phoneScript)+'</pre></div>';
+  if(steps)h+='<div class=card><h4>Next steps</h4>'+steps+'</div>';
+  o.innerHTML=h; o.scrollIntoView({behavior:'smooth'});
+}
+function cp(el){var t=el.parentElement.querySelector('.letter').innerText;navigator.clipboard.writeText(t);el.textContent='Copied!';setTimeout(function(){el.textContent='Copy'},1200);}
+
+async function goPro(){
+  if(!current||!current.id){alert('Run an analysis first.');return;}
+  try{var r=await fetch(API+'/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:current.id})});var d=await r.json();if(d.url){location.href=d.url;return;}}catch(e){}
+  alert('Payment is waking up — try again in a few seconds.');
+}
+
+// returning from Stripe: ?unlock=<session_id>
+(async function(){
+  var u=new URLSearchParams(location.search).get('unlock');
+  if(!u)return;
+  document.getElementById('tool').scrollIntoView();
+  showMsg('Unlocking your Fight Pack…');
+  try{var r=await fetch(API+'/api/unlock?session='+encodeURIComponent(u));var d=await r.json();if(d.unlocked)renderPack(d);else showMsg(d.error==='analysis expired'?'Your analysis expired — re-run it (we won\\'t double-charge).':'Payment received — '+(d.error||'try unlocking again.'));}catch(e){showMsg('Payment received. Refresh to load your Fight Pack.');}
+  history.replaceState({},'',location.pathname);
+})();
+addEventListener('scroll',function(){document.getElementById('nav').classList.toggle('s',scrollY>8)});
+</script>
+</body>
+</html>
